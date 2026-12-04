@@ -1,40 +1,29 @@
-
+import os
 from google import genai
 from dotenv import load_dotenv
-import os
 
-# Load environment variables
 load_dotenv()
 
-# Get Gemini API key
 api_key = os.getenv("GEMINI_API_KEY")
+client = genai.Client(api_key = api_key)
 
-# Initialize Gemini client
-client = genai.Client(api_key=api_key)
-
-# Send request to Gemini
 try:
     def ask_ai(question):
-
         response = client.interactions.create(
             model="gemini-3.5-flash",
             input=question
         )
-
         return response.output_text
 
-
     while True:
+        customer_question = input("You: ")
 
-        user_input = input("You: ")
-
-        if user_input.lower() == "exit":
+        if customer_question.lower() == "exit":
             print("Chatbot: Goodbye!")
             break
 
-        answer = ask_ai(user_input)
+        answer_question = ask_ai(customer_question)
+        print("Chatbot:", answer_question)
 
-        print("Chatbot:", answer)
-        
 except Exception as error:
-    print("Something went wrong:", error)
+    print("Something went wrong", error)
