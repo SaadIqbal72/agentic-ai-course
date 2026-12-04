@@ -116,3 +116,18 @@ def check_age(age):
 
 check_age(20)
 check_age(-5)
+
+""" 
+TasK 6
+Project: Reusable calculator
+Requirements
+Put addition, subtraction, multiplication, and division functions inside operations.py.
+Import those functions into main.py.
+Ask the user for two numbers and an operator.
+Handle invalid numbers and division by zero.
+Print the final result.
+"""
+
+print("================================")
+print("          TasK 6")
+print("================================")
