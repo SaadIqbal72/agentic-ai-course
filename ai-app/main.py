@@ -1,8 +1,12 @@
 import os
+import sys
 from google import genai
 from dotenv import load_dotenv
 
 load_dotenv()
+
+# Let the Windows terminal print emojis and Urdu characters
+sys.stdout.reconfigure(encoding="utf-8")
 
 api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key = api_key)
@@ -26,21 +30,21 @@ def ask_ai(question):
     # Add user message
     conversation_history.append({
         "role" : "user",
-        "content" : question,
+        "parts" : [{"text": question}],
     })
-    
-    response = client.responses.create(
+
+    response = client.models.generate_content(
         model="gemini-3.5-flash",
-        instruction = SYSTEM_PROMPT,
-        input=conversation_history
+        config={"system_instruction": SYSTEM_PROMPT},
+        contents=conversation_history
     )
 
-    answer = response.output_text
+    answer = response.text
 
-    # Save AI response
+    # Save AI response (Gemini calls the AI's role "model")
     conversation_history.append({
-        "role" : "assistant",
-        "content" : answer
+        "role" : "model",
+        "parts" : [{"text": answer}]
     })
 
     return answer
